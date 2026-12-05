@@ -1,23 +1,23 @@
 # senior-sec-squad
 
-Time sênior de Backend e AppSec em 5 agentes: inteligência de ameaças → auditoria estática → triagem cética → `MapMental.md` → correção, limpeza e deploy assistido.
+A five-agent backend and AppSec team: threat research, static review, skeptical triage, `MapMental.md`, then fixes, cleanup, and assisted deploy.
 
-**Compatível com:** Claude Code · Codex CLI · OpenCode · Cursor
+Works with Claude Code, Codex CLI, OpenCode, and Cursor.
 
-## Tópicos
+## Covers
 
-- Vibecoding: segredos, auth/JWT, SQLi/NoSQLi, SSRF, IDOR, CORS/CSRF, permissões
-- Auditoria source → sanitizer → sink (OWASP ASVS, CWE Top 25, STRIDE)
-- Triagem de falsos positivos com refutação ativa de cada achado
-- Compressão de contexto em `MapMental.md` com 4 tags determinísticas
-- Correção cirúrgica com teste de regressão e preservação de contrato de API
-- Limpeza de código morto e duplicatas
-- Deploy assistido: comandos `ssh`/`scp -i` gerados e pausados para aprovação
+- Assistant-written code: secrets, JWT/auth, SQL and NoSQL injection, SSRF, IDOR, CORS, permissions
+- Source-to-sink review with OWASP ASVS, CWE Top 25, and STRIDE
+- False-positive triage that argues against every finding
+- Context compression into `MapMental.md` with four fixed tags
+- Surgical fixes with regression tests and API contracts preserved
+- Dead-code and duplicate-function cleanup
+- Deploy commands printed and paused for your approval
 
-## Uso
+## Use it
 
-`/senior-sec-squad` no Claude Code, ou em qualquer ferramenta:
+Run `/senior-sec-squad` in Claude Code, or paste this into any tool:
 
-> Execute o fluxo `senior-sec-squad` neste repositório seguindo `AGENTS.md` e `.claude/skills/senior-sec-squad/SKILL.md`. Pare antes de qualquer comando remoto.
+> Execute the `senior-sec-squad` flow in this repo, following `AGENTS.md` and `.claude/skills/senior-sec-squad/SKILL.md`. Stop before any remote command.
 
-Documentação completa, arquitetura, contratos de handoff, FAQ e personalização: **`README.md` na raiz do projeto**.
+Full docs, architecture, handoff contracts, and FAQ live in the root `README.md`. Portuguese version: `README.pt-BR.md`.
