@@ -1,0 +1,5 @@
+dist/
+*.skill
+.DS_Store
+.agents/senior-sec-squad/artifacts/
+MapMental.md

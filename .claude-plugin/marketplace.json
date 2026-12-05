@@ -1,0 +1,14 @@
+{
+  "name": "senior-sec-squad",
+  "owner": {
+    "name": "Fast4gc",
+    "url": "https://github.com/Fast4gc"
+  },
+  "plugins": [
+    {
+      "name": "senior-sec-squad",
+      "source": "./",
+      "description": "Time sênior de Backend e AppSec em 5 agentes: threat intel, auditoria defensiva, triagem cética, MapMental.md e correção com deploy assistido."
+    }
+  ]
+}
