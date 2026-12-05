@@ -1,8 +1,25 @@
+<div align="center">
+
 # Senior Sec Squad
 
-Um time de Backend e AppSec com cinco agentes para revisão de código. Ele pesquisa o que está quebrando na sua stack, audita o código, descarta os achados que não resistem a uma revisão e corrige os que sobram. Comandos remotos esperam sua aprovação no chat.
+**Um time de Backend e AppSec com cinco agentes para revisão de código. Ele pesquisa o que está quebrando na sua stack, audita o código, descarta os achados que não resistem a uma revisão e corrige os que sobram. Comandos remotos esperam sua aprovação no chat.**
 
-Funciona com Claude Code, Codex CLI, OpenCode e Cursor. Versão em inglês: [README.md](README.md).
+*Funciona com Claude Code, Codex CLI, OpenCode e Cursor. Versão em inglês: [README.md](README.md).*
+
+![license](https://img.shields.io/badge/license-MIT-blue)
+![format](https://img.shields.io/badge/format-Agent%20Skill%20(SKILL.md)-6f42c1)
+![agents](https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Trae%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20%2B5-111)
+
+## Apoio
+
+Se o fluxo te economizou uma revisão, um pão na chapa e um café ajudam a manter os padrões de CVE e os fallbacks atualizados:
+
+__[GitHub Sponsors](https://github.com/sponsors/Fast4gc)__
+
+__[Ko-fi](https://ko-fi.com/Fast4gc)__
+
+</div>
+
 
 ## Por que isso existe
 
@@ -197,16 +214,6 @@ O fluxo não falha quando uma skill falta. Cada arquivo de agente traz o procedi
 - Fixe o comando do seu test runner no Agente 5 se a detecção automática errar.
 - Troque o exemplo de `scp`/`ssh` no Agente 5 pelo seu script de deploy, mantendo a pausa de aprovação.
 - Quer isolamento real de subagents? Espelhe os cinco arquivos em `.claude/agents/` ou `.opencode/agents/`. Custa mais tokens.
-
-## Apoio
-
-Se o fluxo te economizou uma revisão, um pão na chapa e um café ajudam a manter os padrões de CVE e os fallbacks atualizados:
-
-- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
-- [Buy me a coffee](https://www.buymeacoffee.com/Fast4gc)
-- [Ko-fi](https://ko-fi.com/Fast4gc)
-
-O handle usado é `Fast4gc` por padrão. Troque em `.github/FUNDING.yml` e `SUPPORT.md` se publicar sob outra conta.
 
 ## Perguntas que aparecem
 
