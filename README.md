@@ -1,8 +1,16 @@
+<div align="center">
+
 # Senior Sec Squad
 
-A five-agent backend and AppSec team for code review. It researches what is breaking in your stack, audits the source, drops the findings that do not hold up, and fixes the ones that do. Remote commands wait for your approval in the chat.
+**A five-agent backend and AppSec team for code review. It researches what is breaking in your stack, audits the source, drops the findings that do not hold up, and fixes the ones that do. Remote commands wait for your approval in the chat.**
 
-Works with Claude Code, Codex CLI, OpenCode, and Cursor. Also available in [Portuguese](README.pt-BR.md).
+*Works with Claude Code, Codex CLI, OpenCode, and Cursor. Also available in [Portuguese](README.pt-BR.md)*
+
+![license](https://img.shields.io/badge/license-MIT-blue)
+![format](https://img.shields.io/badge/format-Agent%20Skill%20(SKILL.md)-6f42c1)
+![agents](https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Trae%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20%2B5-111)
+
+</div>
 
 ## Why this exists
 
