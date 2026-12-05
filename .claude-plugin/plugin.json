@@ -1,0 +1,12 @@
+{
+  "name": "senior-sec-squad",
+  "version": "1.0.0",
+  "description": "Five-agent backend and AppSec squad for auditing AI-written code, triaging findings, and fixing them with tests and assisted deploy.",
+  "author": {
+    "name": "Fast4gc",
+    "url": "https://github.com/Fast4gc"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/Fast4gc/senior-sec-squad",
+  "repository": "https://github.com/Fast4gc/senior-sec-squad"
+}

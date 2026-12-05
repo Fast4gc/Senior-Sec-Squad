@@ -43,20 +43,87 @@ Steps 2 and 3 are the only ones that open source files, and they do it through t
 
 The pipeline can end early. No suspects after step 2, or no confirmed findings after step 3, and you get a `MapMental.md` saying so with no code changes.
 
+## Installation
+
+Install globally for your user, or locally in the current project. Both options put the five agent files next to `SKILL.md`, so the skill works on its own.
+
+**`npx skills`**
+
+```bash
+npx skills add Fast4gc/senior-sec-squad
+npx skills add Fast4gc/senior-sec-squad -g -a claude-code -a codex
+```
+
+**Installers**
+
+```bash
+git clone https://github.com/Fast4gc/senior-sec-squad.git && cd senior-sec-squad
+./install.sh                       # detected agents, current project
+./install.sh -g                    # global, detected agents
+./install.sh -g -a claude,codex     # global, specific agents
+./install.sh -p -a opencode        # project only
+./install.sh --link                # symlink: git pull updates the install
+```
+
+Without cloning:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Fast4gc/senior-sec-squad/main/install.sh | bash -s -- -g -a claude
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/Fast4gc/senior-sec-squad.git; cd senior-sec-squad
+.\install.ps1
+.\install.ps1 -Global -Agent claude,codex
+.\install.ps1 -Project -Agent opencode
+```
+
+**Claude Code plugin**
+
+```text
+/plugin marketplace add Fast4gc/senior-sec-squad
+/plugin install senior-sec-squad@senior-sec-squad
+```
+
+**Manual or packaged file**
+
+Copy `skills/senior-sec-squad/` into your agent's skill folder, or import `dist/senior-sec-squad.skill` after running `./scripts/package.sh`.
+
+| Agent | Global folder | Project folder |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.codex/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
+| Universal | `~/.agents/skills/` | `.agents/skills/` |
+
+Agents move these paths around. If yours does not load the skill, check its docs and use `./install.sh --path <folder>`. Restart the agent or open a new session after installing.
+
+**Update and remove**
+
+```bash
+git pull && ./install.sh
+./install.sh --uninstall -a all -y
+npx skills update                # only when installed through npx
+```
+
 ## Files
 
 | File | Role |
 |---|---|
 | `AGENTS.md` | Short master index, read natively by Codex, OpenCode, and Cursor |
+| `README.pt-BR.md` | Portuguese version of this guide |
 | `SQUAD-GUIDE.md` | Invocation guide for each tool |
-| `.claude/skills/senior-sec-squad/SKILL.md` | Claude Code entrypoint and canonical orchestrator |
-| `.agents/senior-sec-squad/01-threat-intel-scout.md` | Agent 1, threat research |
-| `.agents/senior-sec-squad/02-security-auditor.md` | Agent 2, static review |
-| `.agents/senior-sec-squad/03-skeptic-verifier.md` | Agent 3, skeptical triage |
-| `.agents/senior-sec-squad/04-architect-mapper.md` | Agent 4, compression into `MapMental.md` |
-| `.agents/senior-sec-squad/05-senior-fixer.md` | Agent 5, fixes, cleanup, assisted deploy |
-| `.agents/senior-sec-squad/artifacts/` | Handoff artifacts, created at runtime |
-| `MapMental.md` | Step 4 output at the repo root, created at runtime |
+| `skills/senior-sec-squad/` | Self-contained distributable skill, with `agents/` inside |
+| `.claude/skills/senior-sec-squad/SKILL.md` | Claude Code entrypoint in this project |
+| `.agents/senior-sec-squad/` | Canonical agent files and handoff artifacts in this project |
+| `install.sh` · `install.ps1` | Installers, global or local |
+| `.claude-plugin/` | Claude Code plugin manifest |
+| `scripts/package.sh` · `scripts/sync.sh` | Build the `.skill` file and sync the distributable copy |
+| `.github/FUNDING.yml` · `SUPPORT.md` | Sponsorship and coffee links |
+| `LICENSE` · `CHANGELOG.md` | MIT license and release notes |
 
 ## Running it
 
@@ -70,10 +137,14 @@ Paste this into any of the four tools:
 | Triage | 1 to 4 | You want `MapMental.md` and no code changes |
 | Intel only | 1 | You want the risk checklist for your stack |
 
-- **Claude Code.** The skill in `.claude/skills/senior-sec-squad/SKILL.md` is picked up automatically. Run `/senior-sec-squad`, or ask for a security review in plain language. If your version ignores `AGENTS.md`, add `@AGENTS.md` to `CLAUDE.md`.
-- **Codex CLI.** Codex reads `AGENTS.md` from the repo root, so opening a session in the project is enough. External skills are called as `$security-audit`, `$codebase-cleanup`, and `$code-dedup` when installed.
-- **OpenCode.** `AGENTS.md` is read natively. Copy `SKILL.md` to `.opencode/skills/senior-sec-squad/SKILL.md` if you want the `/senior-sec-squad` command.
-- **Cursor.** In Agent mode, `AGENTS.md` applies as a project rule. If your Cursor build supports project skills, copy `SKILL.md` to `.cursor/skills/senior-sec-squad/SKILL.md`. Run remote commands yourself in the integrated terminal after approving them.
+In intel-only mode the single output is `artifacts/risk-checklist.md`. No source file is opened beyond the manifests used to fingerprint the stack. Triage mode stops at `MapMental.md`. The orchestrator checks the mode before each step, so it will not drift into later stages.
+
+- **Claude Code.** `/senior-sec-squad`, or ask for a security review in plain language. Add `@AGENTS.md` to `CLAUDE.md` if your version ignores the index.
+- **Codex CLI.** Codex reads `AGENTS.md` from the repo root. External skills are called as `$security-audit`, `$codebase-cleanup`, and `$code-dedup` when installed.
+- **OpenCode.** `AGENTS.md` is read natively. Use `/senior-sec-squad` when the skill is installed in `.opencode/skills/`.
+- **Cursor.** In Agent mode, `AGENTS.md` applies as a project rule. Run remote commands yourself in the integrated terminal after approving them.
+
+Installation paths for each tool are in the section above.
 
 ## The handoff contract
 
@@ -126,6 +197,16 @@ The flow does not fail when a skill is absent. Each agent file carries the alter
 - Pin your test runner command in Agent 5 if auto-detection guesses wrong.
 - Swap the `scp`/`ssh` example in Agent 5 for your deploy script and keep the approval pause.
 - Want real subagent isolation? Mirror the five files into `.claude/agents/` or `.opencode/agents/`. It costs more tokens.
+
+## Support
+
+If the flow saved you a review cycle, a pão na chapa and a coffee keep the CVE patterns and fallbacks up to date:
+
+- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
+- [Buy me a coffee](https://www.buymeacoffee.com/Fast4gc)
+- [Ko-fi](https://ko-fi.com/Fast4gc)
+
+The handle is `Fast4gc` by default. Change it in `.github/FUNDING.yml` and `SUPPORT.md` if you publish under another account.
 
 ## Questions that come up
 

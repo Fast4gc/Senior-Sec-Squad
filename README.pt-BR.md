@@ -43,20 +43,87 @@ As etapas 2 e 3 são as únicas que abrem arquivos de código, e fazem isso por 
 
 A execução pode terminar antes. Sem suspeitos na etapa 2, ou sem confirmados na etapa 3, você recebe um `MapMental.md` dizendo isso e nenhuma alteração de código.
 
+## Instalação
+
+Instale de forma global para o usuário ou local no projeto atual. As duas opções colocam os cinco arquivos de agente ao lado do `SKILL.md`, então a skill funciona sozinha.
+
+**`npx skills`**
+
+```bash
+npx skills add Fast4gc/senior-sec-squad
+npx skills add Fast4gc/senior-sec-squad -g -a claude-code -a codex
+```
+
+**Instaladores**
+
+```bash
+git clone https://github.com/Fast4gc/senior-sec-squad.git && cd senior-sec-squad
+./install.sh                       # agentes detectados, projeto atual
+./install.sh -g                    # global, agentes detectados
+./install.sh -g -a claude,codex     # global, agentes específicos
+./install.sh -p -a opencode        # só no projeto
+./install.sh --link                # symlink: git pull atualiza a instalação
+```
+
+Sem clonar:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Fast4gc/senior-sec-squad/main/install.sh | bash -s -- -g -a claude
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/Fast4gc/senior-sec-squad.git; cd senior-sec-squad
+.\install.ps1
+.\install.ps1 -Global -Agent claude,codex
+.\install.ps1 -Project -Agent opencode
+```
+
+**Plugin do Claude Code**
+
+```text
+/plugin marketplace add Fast4gc/senior-sec-squad
+/plugin install senior-sec-squad@senior-sec-squad
+```
+
+**Manual ou arquivo empacotado**
+
+Copie `skills/senior-sec-squad/` para a pasta de skills do seu agente, ou importe `dist/senior-sec-squad.skill` depois de rodar `./scripts/package.sh`.
+
+| Agente | Pasta global | Pasta do projeto |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.codex/skills/` | `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `.cursor/skills/` |
+| OpenCode | `~/.config/opencode/skills/` | `.opencode/skills/` |
+| Universal | `~/.agents/skills/` | `.agents/skills/` |
+
+Agentes mudam esses caminhos com frequência. Se o seu não carregar a skill, use `./install.sh --path <pasta>`. Reinicie o agente ou abra uma nova sessão depois de instalar.
+
+**Atualizar e remover**
+
+```bash
+git pull && ./install.sh
+./install.sh --uninstall -a all -y
+npx skills update                # só se instalou via npx
+```
+
 ## Arquivos
 
 | Arquivo | Papel |
 |---|---|
 | `AGENTS.md` | Índice mestre curto, lido nativamente por Codex, OpenCode e Cursor |
+| `README.md` | Versão em inglês deste guia |
 | `SQUAD-GUIDE.md` | Guia de invocação para cada ferramenta |
-| `.claude/skills/senior-sec-squad/SKILL.md` | Entrypoint do Claude Code e orquestrador canônico |
-| `.agents/senior-sec-squad/01-threat-intel-scout.md` | Agente 1, pesquisa de ameaças |
-| `.agents/senior-sec-squad/02-security-auditor.md` | Agente 2, auditoria estática |
-| `.agents/senior-sec-squad/03-skeptic-verifier.md` | Agente 3, triagem cética |
-| `.agents/senior-sec-squad/04-architect-mapper.md` | Agente 4, compressão em `MapMental.md` |
-| `.agents/senior-sec-squad/05-senior-fixer.md` | Agente 5, correções, limpeza e deploy assistido |
-| `.agents/senior-sec-squad/artifacts/` | Artefatos de handoff, criados em runtime |
-| `MapMental.md` | Saída da etapa 4 na raiz, criada em runtime |
+| `skills/senior-sec-squad/` | Skill distribuível e autocontida, com `agents/` dentro |
+| `.claude/skills/senior-sec-squad/SKILL.md` | Entrypoint do Claude Code neste projeto |
+| `.agents/senior-sec-squad/` | Arquivos canônicos dos agentes e artefatos neste projeto |
+| `install.sh` · `install.ps1` | Instaladores global ou local |
+| `.claude-plugin/` | Manifest do plugin do Claude Code |
+| `scripts/package.sh` · `scripts/sync.sh` | Geram o `.skill` e sincronizam a cópia distribuível |
+| `.github/FUNDING.yml` · `SUPPORT.md` | Patrocínio e link do café |
+| `LICENSE` · `CHANGELOG.md` | Licença MIT e notas de versão |
 
 ## Como usar
 
@@ -70,10 +137,14 @@ Cole isso em qualquer uma das quatro ferramentas:
 | Triagem | 1 a 4 | Você quer o `MapMental.md` sem mudanças no código |
 | Só intel | 1 | Você quer só o checklist de riscos da stack |
 
-- **Claude Code.** A skill em `.claude/skills/senior-sec-squad/SKILL.md` é descoberta automaticamente. Rode `/senior-sec-squad` ou peça a revisão em linguagem natural. Se sua versão ignorar `AGENTS.md`, adicione `@AGENTS.md` ao `CLAUDE.md`.
-- **Codex CLI.** O Codex lê `AGENTS.md` da raiz, então abrir uma sessão no projeto basta. Skills externas são chamadas como `$security-audit`, `$codebase-cleanup` e `$code-dedup` quando instaladas.
-- **OpenCode.** `AGENTS.md` é lido nativamente. Copie `SKILL.md` para `.opencode/skills/senior-sec-squad/SKILL.md` se quiser o comando `/senior-sec-squad`.
-- **Cursor.** No Agent mode, `AGENTS.md` vale como regra do projeto. Se sua versão suportar project skills, copie `SKILL.md` para `.cursor/skills/senior-sec-squad/SKILL.md`. Execute os comandos remotos no terminal integrado, depois de aprová-los.
+No modo só intel, a única saída é `artifacts/risk-checklist.md`. Nenhum arquivo de código é aberto além dos manifests usados para identificar a stack. O modo triagem para no `MapMental.md`. O orquestrador confere o modo antes de cada etapa, então não avança sozinho para as etapas seguintes.
+
+- **Claude Code.** `/senior-sec-squad` ou peça a revisão em linguagem natural. Adicione `@AGENTS.md` ao `CLAUDE.md` se sua versão ignorar o índice.
+- **Codex CLI.** O Codex lê `AGENTS.md` da raiz. Skills externas são chamadas como `$security-audit`, `$codebase-cleanup` e `$code-dedup` quando instaladas.
+- **OpenCode.** `AGENTS.md` é lido nativamente. Use `/senior-sec-squad` quando a skill estiver em `.opencode/skills/`.
+- **Cursor.** No Agent mode, `AGENTS.md` vale como regra do projeto. Execute os comandos remotos no terminal integrado, depois de aprová-los.
+
+Os caminhos de instalação de cada ferramenta estão na seção acima.
 
 ## O contrato de handoff
 
@@ -126,6 +197,16 @@ O fluxo não falha quando uma skill falta. Cada arquivo de agente traz o procedi
 - Fixe o comando do seu test runner no Agente 5 se a detecção automática errar.
 - Troque o exemplo de `scp`/`ssh` no Agente 5 pelo seu script de deploy, mantendo a pausa de aprovação.
 - Quer isolamento real de subagents? Espelhe os cinco arquivos em `.claude/agents/` ou `.opencode/agents/`. Custa mais tokens.
+
+## Apoio
+
+Se o fluxo te economizou uma revisão, um pão na chapa e um café ajudam a manter os padrões de CVE e os fallbacks atualizados:
+
+- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
+- [Buy me a coffee](https://www.buymeacoffee.com/Fast4gc)
+- [Ko-fi](https://ko-fi.com/Fast4gc)
+
+O handle usado é `Fast4gc` por padrão. Troque em `.github/FUNDING.yml` e `SUPPORT.md` se publicar sob outra conta.
 
 ## Perguntas que aparecem
 

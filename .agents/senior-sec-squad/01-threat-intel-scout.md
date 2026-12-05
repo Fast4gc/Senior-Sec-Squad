@@ -50,4 +50,4 @@ Comece com o cabeçalho HANDOFF (`status` / `artifact` / `resumo` / `proximo`) e
 
 `Aplicabilidade`: Alta | Média | Baixa. Inclua só **Alta/Média** no checklist final; Baixa/N/A vai para apêndice de uma linha.
 
-Feche com `proximo: 02-security-auditor.md`.
+Feche com `proximo: 02-security-auditor.md`. Se o orquestrador indicar modo `só intel`, escreva `proximo: FIM`.
