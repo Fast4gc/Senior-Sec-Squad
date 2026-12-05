@@ -10,6 +10,13 @@
 ![format](https://img.shields.io/badge/format-Agent%20Skill%20(SKILL.md)-6f42c1)
 ![agents](https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Trae%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20%2B5-111)
 
+## Support
+
+If the flow saved you a review cycle, a pão na chapa and a coffee keep the CVE patterns and fallbacks up to date:
+
+- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
+- [Ko-fi](https://ko-fi.com/Fast4gc)
+
 </div>
 
 ## Why this exists
@@ -205,14 +212,6 @@ The flow does not fail when a skill is absent. Each agent file carries the alter
 - Pin your test runner command in Agent 5 if auto-detection guesses wrong.
 - Swap the `scp`/`ssh` example in Agent 5 for your deploy script and keep the approval pause.
 - Want real subagent isolation? Mirror the five files into `.claude/agents/` or `.opencode/agents/`. It costs more tokens.
-
-## Support
-
-If the flow saved you a review cycle, a pão na chapa and a coffee keep the CVE patterns and fallbacks up to date:
-
-- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
-- [Buy me a coffee](https://www.buymeacoffee.com/Fast4gc)
-- [Ko-fi](https://ko-fi.com/Fast4gc)
 
 The handle is `Fast4gc` by default. Change it in `.github/FUNDING.yml` and `SUPPORT.md` if you publish under another account.
 
