@@ -14,10 +14,12 @@
 
 If the flow saved you a review cycle, a pão na chapa and a coffee keep the CVE patterns and fallbacks up to date:
 
-- [GitHub Sponsors](https://github.com/sponsors/Fast4gc)
-- [Ko-fi](https://ko-fi.com/Fast4gc)
+__[GitHub Sponsors](https://github.com/sponsors/Fast4gc)__
+
+__[Ko-fi](https://ko-fi.com/Fast4gc)__
 
 </div>
+
 
 ## Why this exists
 
