@@ -215,8 +215,6 @@ The flow does not fail when a skill is absent. Each agent file carries the alter
 - Swap the `scp`/`ssh` example in Agent 5 for your deploy script and keep the approval pause.
 - Want real subagent isolation? Mirror the five files into `.claude/agents/` or `.opencode/agents/`. It costs more tokens.
 
-The handle is `Fast4gc` by default. Change it in `.github/FUNDING.yml` and `SUPPORT.md` if you publish under another account.
-
 ## Questions that come up
 
 **What if nothing is found?** The run ends early. You get an empty `findings-confirmed.md`, a `MapMental.md` that says no findings were confirmed, and no code changes.
